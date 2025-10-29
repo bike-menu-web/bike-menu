@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>新竹維調功能選單</title>
+  <meta name="description" content="新竹維調功能選單：場站換電、清潔、維修通報、調度車使用登記、新竹維調班表。" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 背景底色與浮水印（不干擾互動、不可點擊） */
+    :root { --brand-yellow: #ffd400; }
+    body {
+      background-color: var(--brand-yellow);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* 浮水印：置中、淡化、在內容底下 */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.85) 38%, rgba(255,255,255,0) 40%) center 26%/65vmin 65vmin no-repeat,
+        url("./bg.png") center 26%/56vmin auto no-repeat;
+      opacity: .9;               /* 透明度控制 */
+      pointer-events: none;      /* 不阻擋滑鼠事件 */
+      z-index: 0;
+      filter: saturate(1) brightness(1.02);
+    }
+    /* 卡片質感微調 */
+    .app-card{
+      border-radius: 1.25rem;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 6px 20px rgba(0,0,0,.08);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .app-card:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0,0,0,.12);
+    }
+    .btn-primary{
+      border-radius: 0.875rem;
+      background: #111827;
+      color: #fff;
+      padding: .6rem 1rem;
+      display: inline-flex; align-items: center; gap: .5rem;
+      border: 1px solid rgba(0,0,0,.1);
+    }
+    .btn-primary:hover{ background:#000; }
+    .container-layer{ position: relative; z-index: 1; } /* 蓋在浮水印之上 */
+  </style>
+</head>
+<body>
+  <!-- 頁首 -->
+  <header class="container-layer max-w-5xl mx-auto px-4 pt-10 pb-4">
+    <div class="text-center">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 drop-shadow">
+        新竹維調功能選單
+      </h1>
+      <p class="mt-2 text-gray-700/90">
+        點選下方項目，即可在新分頁開啟對應的 Google 表單 / 試算表
+      </p>
+    </div>
+  </header>
+
+  <!-- 功能選單 -->
+  <main class="container-layer max-w-5xl mx-auto px-4 pb-16">
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 1. 場站換電、清潔、維修通報紀錄單 -->
+      <article class="app-card p-5">
+        <div class="flex items-start gap-3">
+          <div class="shrink-0 rounded-xl bg-emerald-100 p-3">
+            <!-- 工具圖示 -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="1.5" d="M3 7h18M7 3v8m10-8v8M4 14h16l-1.2 6H5.2L4 14Z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-lg font-semibold text-gray-900">場站換電、清潔、維修通報紀錄單</h2>
+            <p class="text-sm text-gray-600 mt-1">Google 表單（外出維運回報、通報紀錄）</p>
+            <div class="mt-3">
+              <a class="btn-primary"
+                 href="https://docs.google.com/forms/d/e/1FAIpQLSf7QH4GoNoYDiIgPzxRByRqNvat1879954N24GFpgArT_vTgg/viewform"
+                 target="_blank" rel="noopener">
+                 開啟表單
+                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3a.75.75 0 0 0 0 1.5h5.19l-8.72 8.72a.75.75 0 1 0 1.06 1.06l8.72-8.72V10.5a.75.75 0 0 0 1.5 0V3.75A.75.75 0 0 0 20.25 3h-6.75Z"/><path d="M5.25 5.25A2.25 2.25 0 0 0 3 7.5v11.25A2.25 2.25 0 0 0 5.25 21h11.25A2.25 2.25 0 0 0 18.75 18.75V12a.75.75 0 0 0-1.5 0v6.75a.75.75 0 0 1-.75.75H5.25a.75.75 0 0 1-.75-.75V7.5a.75.75 0 0 1 .75-.75H12a.75.75 0 0 0 0-1.5H5.25Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 調度車使用登記表 -->
+      <article class="app-card p-5">
+        <div class="flex items-start gap-3">
+          <div class="shrink-0 rounded-xl bg-sky-100 p-3">
+            <!-- 車輛圖示 -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="1.5" d="M4 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm16 0a3 3 0 1 0 .001 6.001A3 3 0 0 0 20 17ZM6 17H18M5 13l3-7h8l3 7"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-lg font-semibold text-gray-900">調度車使用登記表</h2>
+            <p class="text-sm text-gray-600 mt-1">Google 表單（車輛出勤與使用紀錄）</p>
+            <div class="mt-3">
+              <a class="btn-primary"
+                 href="https://docs.google.com/forms/d/e/1FAIpQLScosdQ3pr_Xxpd8L0eDOcrdUs21y-f-7m9K24FYL52jAUuX-A/viewform"
+                 target="_blank" rel="noopener">
+                 開啟表單
+                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3a.75.75 0 0 0 0 1.5h5.19l-8.72 8.72a.75.75 0 1 0 1.06 1.06l8.72-8.72V10.5a.75.75 0 0 0 1.5 0V3.75A.75.75 0 0 0 20.25 3h-6.75Z"/><path d="M5.25 5.25A2.25 2.25 0 0 0 3 7.5v11.25A2.25 2.25 0 0 0 5.25 21h11.25A2.25 2.25 0 0 0 18.75 18.75V12a.75.75 0 0 0-1.5 0v6.75a.75.75 0 0 1-.75.75H5.25a.75.75 0 0 1-.75-.75V7.5a.75.75 0 0 1 .75-.75H12a.75.75 0 0 0 0-1.5H5.25Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 新竹維調班表（試算表） -->
+      <article class="app-card p-5">
+        <div class="flex items-start gap-3">
+          <div class="shrink-0 rounded-xl bg-amber-100 p-3">
+            <!-- 表格圖示 -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="4" width="18" height="16" rx="2" ry="2" stroke-width="1.5"/>
+              <path d="M3 9h18M8 20V9M16 20V9" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-lg font-semibold text-gray-900">新竹維調班表</h2>
+            <p class="text-sm text-gray-600 mt-1">Google 試算表（指定分頁 gid=1152829011）</p>
+            <div class="mt-3">
+              <a class="btn-primary"
+                 href="https://docs.google.com/spreadsheets/d/1qVEJ7rmnPGMaoPJpdJABz-_TNpLKRwh2UKdYj_w0k6s/edit#gid=1152829011"
+                 target="_blank" rel="noopener">
+                 開啟試算表
+                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3a.75.75 0 0 0 0 1.5h5.19l-8.72 8.72a.75.75 0 1 0 1.06 1.06l8.72-8.72V10.5a.75.75 0 0 0 1.5 0V3.75A.75.75 0 0 0 20.25 3h-6.75Z"/><path d="M5.25 5.25A2.25 2.25 0 0 0 3 7.5v11.25A2.25 2.25 0 0 0 5.25 21h11.25A2.25 2.25 0 0 0 18.75 18.75V12a.75.75 0 0 0-1.5 0v6.75a.75.75 0 0 1-.75.75H5.25a.75.75 0 0 1-.75-.75V7.5a.75.75 0 0 1 .75-.75H12a.75.75 0 0 0 0-1.5H5.25Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- 備註 -->
+    <p class="container-layer text-center text-sm text-gray-800 mt-10">
+      若需要把「新竹維調班表」直接內嵌在此頁，請到試算表「檔案 → 發佈到網路上 → 內嵌」取得 <code>pubhtml</code> 連結，
+      並把 <code>?gid=1152829011</code> 加在參數後（例：<code>.../pubhtml?gid=1152829011&amp;widget=true&amp;headers=false</code>）。
+    </p>
+  </main>
+
+  <footer class="container-layer text-center text-gray-900/80 pb-10">
+    © <span id="y"></span> 新竹維調功能選單
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
